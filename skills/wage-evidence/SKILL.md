@@ -1,9 +1,9 @@
 ---
-name: career-worth-assessment
+name: wage-evidence
 description: Estimate a professional's current labor-market compensation, seniority, salary gap, negotiation range, and career growth opportunities using relevant prior conversations, authorized professional context, documented experience, and current salary evidence for the user's country or territory of residence, with a separate US benchmark. Use for salary expectations, market value, underpayment, career benchmarking, job-offer comparisons, or "what should I earn" across occupations and countries.
 ---
 
-# Career Worth Assessment
+# WageEvidence — Career Market Assessment
 
 Methodology version: 1.2.1.
 

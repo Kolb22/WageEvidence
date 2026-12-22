@@ -11,9 +11,9 @@ if [[ -n "$force" && "$force" != "--force" ]]; then usage; exit 2; fi
 case "$platform" in codex|claude|both) ;; *) usage; exit 2;; esac
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-source_file="$root/skills/career-worth-assessment/SKILL.md"
+source_file="$root/skills/wage-evidence/SKILL.md"
 [[ -s "$source_file" ]] || { echo "Bundled skill is missing." >&2; exit 1; }
-name="career-worth-assessment"
+name="wage-evidence"
 targets=()
 
 if [[ "$platform" == codex || "$platform" == both ]]; then
@@ -27,6 +27,18 @@ if [[ "$platform" == codex || "$platform" == both ]]; then
 fi
 if [[ "$platform" == claude || "$platform" == both ]]; then
   targets+=("$HOME/.claude/skills/$name")
+fi
+
+# Do not silently install beside a pre-rebrand skill.
+old_name="career-worth-assessment"
+if [[ "$platform" == codex || "$platform" == both ]]; then
+  for old in "$HOME/.agents/skills/$old_name" "${CODEX_HOME:-$HOME/.codex}/skills/$old_name"; do
+    if [[ -e "$old/SKILL.md" ]]; then echo "Previous CareerWorth installation: $old. Back up and move the old directory outside active skills folders before installing WageEvidence." >&2; exit 1; fi
+  done
+fi
+if [[ "$platform" == claude || "$platform" == both ]]; then
+  old="$HOME/.claude/skills/$old_name"
+  if [[ -e "$old/SKILL.md" ]]; then echo "Previous CareerWorth installation: $old. Back up and move the old directory outside active skills folders before installing WageEvidence." >&2; exit 1; fi
 fi
 
 # Preflight every destination before writing any.

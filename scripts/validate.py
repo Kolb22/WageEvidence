@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-assert manifest["name"] == "careerworth"
+assert manifest["name"] == "wageevidence"
 assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
 assert manifest["license"] == "MIT"
 interface = manifest["extensions"]["com.openai"]["interface"]
@@ -13,9 +13,9 @@ for field in ("logo", "composerIcon"):
     path = interface[field]
     assert path.startswith("./") and (ROOT / path).resolve().is_relative_to(ROOT)
     assert (ROOT / path).is_file()
-skill = (ROOT / "skills/career-worth-assessment/SKILL.md").read_text(encoding="utf-8")
+skill = (ROOT / "skills/wage-evidence/SKILL.md").read_text(encoding="utf-8")
 frontmatter = skill.split("---", 2)[1]
-assert re.search(r"^name: career-worth-assessment$", frontmatter, re.M)
+assert re.search(r"^name: wage-evidence$", frontmatter, re.M)
 assert re.search(r"^description: .+", frontmatter, re.M)
 assert "Methodology version: 1.2.1." in skill
 weights = [int(w) for w in re.findall(r"^\| [^|]+ \| (\d+) \|$", skill, re.M)]
@@ -27,4 +27,4 @@ assert schema_example["assessment_version"] == "1.2.1"
 assert [market["scenario"] for market in schema_example["markets"]] == ["residence", "us_reference"]
 for name in ("README.md", "LICENSE", "PRIVACY.md", "CHANGELOG.md", "scripts/install.sh", "scripts/Install.ps1"):
     assert (ROOT / name).is_file(), f"Missing {name}"
-print("CareerWorth local structure, manifest paths, methodology, and JSON example passed.")
+print("WageEvidence local structure, manifest paths, methodology, and JSON example passed.")

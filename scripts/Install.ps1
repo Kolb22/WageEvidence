@@ -6,10 +6,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $root 'skills/career-worth-assessment/SKILL.md'
+$source = Join-Path $root 'skills/wage-evidence/SKILL.md'
 if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw 'Bundled skill is missing.' }
 $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-$name = 'career-worth-assessment'
+$name = 'wage-evidence'
 $targets = @()
 
 if ($Platform -in @('codex', 'both')) {
@@ -23,6 +23,17 @@ if ($Platform -in @('codex', 'both')) {
 }
 if ($Platform -in @('claude', 'both')) {
     $targets += (Join-Path $HOME ".claude/skills/$name")
+}
+
+$oldName = 'career-worth-assessment'
+$oldTargets = @()
+if ($Platform -in @('codex', 'both')) {
+    $oldTargets += (Join-Path $HOME ".agents/skills/$oldName")
+    $oldTargets += (Join-Path $codexHome "skills/$oldName")
+}
+if ($Platform -in @('claude', 'both')) { $oldTargets += (Join-Path $HOME ".claude/skills/$oldName") }
+foreach ($old in $oldTargets) {
+    if (Test-Path -LiteralPath (Join-Path $old 'SKILL.md')) { throw "Previous CareerWorth installation: $old. Back up and move the old directory outside active skills folders before installing WageEvidence." }
 }
 
 foreach ($target in $targets) {
