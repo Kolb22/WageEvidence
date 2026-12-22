@@ -19,7 +19,27 @@ CareerWorth is an open-source Agent Skill for personal career planning and evide
 
 ## Install
 
-Clone the repository once:
+Download the [initial release](https://github.com/Kolb22/CareerWorth/releases) or clone the repository. Extract the release archive before running any commands.
+
+### Quick install
+
+From the repository or extracted archive, use the included installer (review it before running).
+
+macOS/Linux:
+
+```bash
+bash scripts/install.sh both
+```
+
+Windows PowerShell:
+
+```powershell
+.\scripts\Install.ps1 -Platform both
+```
+
+Choose `codex` or `claude` instead of `both` to install only one. If an existing skill differs, the installer refuses to overwrite it unless you explicitly pass `--force` (Bash) or `-Force` (PowerShell); the old file is backed up before replacement. Existing legacy Codex installations are updated in place. If duplicate Codex copies are detected, resolve them before proceeding. Use the manual instructions below if scripts cannot run in your environment.
+
+To clone:
 
 ```bash
 git clone https://github.com/Kolb22/CareerWorth.git
@@ -108,10 +128,14 @@ This project supports individual career exploration, not automated hiring, candi
 
 ## Project status
 
-- Methodology v1.2.1: initial open-source release candidate; includes third-party assessment safeguards.
+- Methodology v1.2.1: initial open-source release; includes third-party assessment safeguards.
 - Plugin package v1.0.0: portable manifest draft; formal platform validation and publication pending.
 - Claude Code support: standalone skill installation; marketplace packaging pending.
 - Evaluation: early qualitative tests only; independent calibration and cross-model reproducibility remain ongoing.
+
+## Validate locally
+
+Run `python3 scripts/validate.py` (or `python scripts/validate.py` on Windows) to verify the bundled files, manifest references, unchanged assessment weights and JSON example. This is a repository-level structural check, not official platform approval or statistical calibration.
 
 ## Contributing
 
