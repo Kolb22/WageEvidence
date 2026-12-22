@@ -1,0 +1,122 @@
+# CareerWorth
+
+**Know your professional market value.**
+
+CareerWorth is an open-source Agent Skill for personal career planning and evidence-based salary benchmarking. It combines a résumé, relevant authorized professional context, demonstrated skills and current market evidence to estimate a compensation range and identify actionable growth opportunities.
+
+> CareerWorth estimates compensation for a role and labor market, not the intrinsic value of a person. Results are not guaranteed offers, and the methodology is not statistically calibrated.
+
+## Features
+
+- Context-aware profile analysis and résumé review.
+- Seven weighted assessment dimensions, with explicit evidence coverage and uncertainty.
+- Professional evidence classification (E1–E5), distinguishing study, credentials, projects, applied work and delivered impact.
+- Primary benchmark for the country or territory of residence.
+- Separate US reference market and, when supported, accessible remote opportunities.
+- Distinct observed wage benchmarks, personalized salary ranges and negotiation targets.
+- Optional structured JSON output and practical career progression recommendations.
+- No dedicated backend, API key or database required by this repository.
+
+## Install
+
+Clone the repository once:
+
+```bash
+git clone https://github.com/Kolb22/CareerWorth.git
+cd CareerWorth
+```
+
+### Codex
+
+On macOS or Linux, copy the skill to your personal Agent Skills directory:
+
+```bash
+mkdir -p ~/.agents/skills/career-worth-assessment
+cp skills/career-worth-assessment/SKILL.md ~/.agents/skills/career-worth-assessment/
+```
+
+On Windows (PowerShell), run from the cloned repository:
+
+```powershell
+$target = Join-Path $HOME '.agents\skills\career-worth-assessment'
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+Copy-Item .\skills\career-worth-assessment\SKILL.md (Join-Path $target 'SKILL.md')
+```
+
+Some Codex installations use `~/.codex/skills` as their personal skill directory. If your skill picker already uses that location, use it instead of maintaining duplicate copies. See the [official Codex skills guide](https://developers.openai.com/codex/skills/).
+
+Invoke:
+
+```text
+$career-worth-assessment
+Based on my résumé, professional experience, and current labor market data, what should my salary be today?
+```
+
+### Claude Code
+
+From the cloned repository, on macOS or Linux:
+
+```bash
+mkdir -p ~/.claude/skills/career-worth-assessment
+cp skills/career-worth-assessment/SKILL.md ~/.claude/skills/career-worth-assessment/
+```
+
+On Windows (PowerShell):
+
+```powershell
+$target = Join-Path $HOME '.claude\skills\career-worth-assessment'
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+Copy-Item .\skills\career-worth-assessment\SKILL.md (Join-Path $target 'SKILL.md')
+```
+
+Invoke:
+
+```text
+/career-worth-assessment
+Assess my current salary range and compare my local labor market with the United States.
+```
+
+See [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+### ChatGPT Desktop
+
+Where personal skill creation or import is available, use Skill Creator to install the [SKILL.md](skills/career-worth-assessment/SKILL.md) file as a user-level skill. Availability depends on the product and account. A portable plugin manifest is included as a starting point for future public-directory submission. **CareerWorth is not yet published in the OpenAI Plugin Directory.**
+
+### Updating
+
+Pull the latest repository changes and repeat the copy command after reviewing them. Replacing the file overwrites a locally customized version; back up your customizations first.
+
+## Methodology
+
+| Dimension | Weight |
+| --- | ---: |
+| Relevant competencies | 20% |
+| Delivered outcomes and impact | 20% |
+| Complexity and responsibility | 15% |
+| Experience and depth | 15% |
+| Autonomy, collaboration and leadership | 10% |
+| Market demand | 10% |
+| Specialization and credentials | 10% |
+
+The rubric is a diagnostic aid, not a direct salary formula. Market-specific evidence independently anchors the salary estimate. The skill should identify its sources, distinguish annual base pay from total compensation, preserve local currency and explain limitations.
+
+## Privacy and intended use
+
+No CareerWorth-hosted service collects résumés or conversation history. The agent may use information available in its host platform under your permissions. Avoid sharing unnecessary personal data; never submit a private résumé in a public issue. See [Privacy](PRIVACY.md).
+
+This project supports individual career exploration, not automated hiring, candidate scoring, eligibility or compensation decisions about employees.
+
+## Project status
+
+- Methodology v1.2.1: initial open-source release candidate; includes third-party assessment safeguards.
+- Plugin package v1.0.0: portable manifest draft; formal platform validation and publication pending.
+- Claude Code support: standalone skill installation; marketplace packaging pending.
+- Evaluation: early qualitative tests only; independent calibration and cross-model reproducibility remain ongoing.
+
+## Contributing
+
+Open an issue with the occupation, market, methodology version and a de-identified example of the issue. Do not attach private résumés, identifying details, or raw conversation transcripts. Contributions that improve rigor, reproducibility, privacy, accessibility and international market coverage are welcome.
+
+## License
+
+[MIT](LICENSE).
