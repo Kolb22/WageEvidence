@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "careerworth",
+  "version": "1.0.0",
+  "description": "Evidence-based professional compensation benchmarking and career planning.",
+  "author": {
+    "name": "Kolb22",
+    "url": "https://github.com/Kolb22"
+  },
+  "homepage": "https://github.com/Kolb22/CareerWorth",
+  "repository": "https://github.com/Kolb22/CareerWorth",
+  "license": "MIT",
+  "keywords": [
+    "career",
+    "salary",
+    "compensation",
+    "skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CareerWorth",
+        "shortDescription": "Career and salary assessment",
+        "longDescription": "Assess your professional scope, research compensation in your country or territory of residence, compare it with the US market, and identify practical career growth opportunities. Estimates are evidence-based guidance, not guaranteed offers.",
+        "developerName": "Kolb22",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/Kolb22/CareerWorth",
+        "supportURL": "https://github.com/Kolb22/CareerWorth/issues",
+        "privacyPolicyURL": "https://github.com/Kolb22/CareerWorth/blob/main/PRIVACY.md",
+        "defaultPrompt": [
+          "Based on my résumé and current market data, what should my salary be today?",
+          "Compare my local compensation benchmark with the US market.",
+          "What should I improve to reach the next level in my career?"
+        ],
+        "brandColor": "#0F766E",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}
