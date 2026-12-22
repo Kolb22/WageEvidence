@@ -1,0 +1,19 @@
+{
+  "name": "wageevidence",
+  "displayName": "WageEvidence",
+  "version": "1.0.2",
+  "description": "Evidence-based professional compensation benchmarking and career planning.",
+  "author": {
+    "name": "Kolb22",
+    "url": "https://github.com/Kolb22"
+  },
+  "homepage": "https://github.com/Kolb22/WageEvidence",
+  "repository": "https://github.com/Kolb22/WageEvidence",
+  "license": "MIT",
+  "keywords": [
+    "career",
+    "salary",
+    "compensation",
+    "skills"
+  ]
+}

@@ -19,6 +19,31 @@ WageEvidence is an open-source Agent Skill for personal career planning and evid
 
 ## Install
 
+### Install from the GitHub marketplace (recommended)
+
+WageEvidence has its own public, opt-in marketplace. This is independent of the official OpenAI and Anthropic directories. Update your client first; use standalone installation below if your client does not support marketplace commands.
+
+**Codex CLI** (run in a terminal):
+
+```bash
+codex plugin marketplace add Kolb22/WageEvidence
+codex plugin add wageevidence@kolb22-wageevidence
+```
+
+Alternatively, after adding the marketplace, restart ChatGPT Desktop, open Plugins, select the WageEvidence marketplace, and install the plugin. No separate API key or MCP service is needed. See the [OpenAI plugin guide](https://developers.openai.com/plugins/build/plugins).
+
+**Claude Code** (run in a terminal):
+
+```bash
+claude plugin marketplace add Kolb22/WageEvidence
+claude plugin install wageevidence@kolb22-wageevidence
+```
+
+Start or reload Claude Code and invoke `/wageevidence:wage-evidence`. See [Claude plugin distribution](https://code.claude.com/docs/en/plugins/publish).
+
+For both clients, review and back up any standalone installation to avoid duplicate skills. Marketplace installation is separate from standalone installation and does not automatically migrate it.
+
+
 Download the [latest release](https://github.com/Kolb22/WageEvidence/releases) or clone the repository. Extract the release archive before running any commands.
 
 ### Quick install
@@ -131,8 +156,8 @@ This project supports individual career exploration, not automated hiring, candi
 ## Project status
 
 - Methodology v1.2.1: initial open-source release; includes third-party assessment safeguards.
-- Plugin package v1.0.1: portable manifest draft; formal platform validation and publication pending.
-- Claude Code support: standalone skill installation; marketplace packaging pending.
+- Plugin package v1.0.2: GitHub marketplace catalogs for Codex and Claude Code; official directory publication pending.
+- Claude Code support: standalone skill and GitHub marketplace packaging; client-side validation and official directory submission pending.
 - Evaluation: early qualitative tests only; independent calibration and cross-model reproducibility remain ongoing.
 
 ## Validate locally

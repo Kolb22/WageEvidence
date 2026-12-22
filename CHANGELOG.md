@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — GitHub marketplace distribution (methodology 1.2.1)
+
+- Add a Codex marketplace catalog and Claude plugin manifest and marketplace catalog.
+- Document marketplace installs, updates and the distinction from official directory publication.
+- Preserve the skill and assessment methodology unchanged.
+
 ## 1.0.1 — WageEvidence rebrand (methodology 1.2.1)
 
 - Rename the project, plugin ID, repository links and standalone skill ID to WageEvidence (`wage-evidence`).

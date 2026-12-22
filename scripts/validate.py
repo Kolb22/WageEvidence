@@ -28,3 +28,16 @@ assert [market["scenario"] for market in schema_example["markets"]] == ["residen
 for name in ("README.md", "LICENSE", "PRIVACY.md", "CHANGELOG.md", "scripts/install.sh", "scripts/Install.ps1"):
     assert (ROOT / name).is_file(), f"Missing {name}"
 print("WageEvidence local structure, manifest paths, methodology, and JSON example passed.")
+
+# Validate marketplace and cross-platform manifest consistency.
+claude_manifest = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))
+assert (claude_manifest['name'], claude_manifest['version']) == (manifest['name'], manifest['version'])
+for path in ('.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json'):
+    catalog = json.loads((ROOT / path).read_text(encoding='utf-8'))
+    assert catalog['name'] == 'kolb22-wageevidence'
+    assert len(catalog['plugins']) == 1
+    entry = catalog['plugins'][0]
+    assert entry['name'] == manifest['name']
+    source = entry['source'] if isinstance(entry['source'], str) else entry['source']['path']
+    assert (ROOT / source).resolve() == ROOT
+print('Marketplace metadata and paths passed.')

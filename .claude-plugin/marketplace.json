@@ -1,0 +1,13 @@
+{
+  "name": "kolb22-wageevidence",
+  "owner": {
+    "name": "Kolb22"
+  },
+  "plugins": [
+    {
+      "name": "wageevidence",
+      "source": "./",
+      "description": "Evidence-based professional compensation benchmarking and career planning."
+    }
+  ]
+}

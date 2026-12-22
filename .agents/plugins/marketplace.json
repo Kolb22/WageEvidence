@@ -1,0 +1,20 @@
+{
+  "name": "kolb22-wageevidence",
+  "interface": {
+    "displayName": "WageEvidence"
+  },
+  "plugins": [
+    {
+      "name": "wageevidence",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
