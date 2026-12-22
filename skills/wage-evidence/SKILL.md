@@ -117,18 +117,18 @@ For each market with sufficient evidence, report (a) the observed benchmark/rang
 
 ## 5. Deliver the assessment
 
-Return a clear report, proportional to user needs:
-1. As-of date, occupation, target market, currency and pay type.
-2. Supported professional level and rationale; alternatives, if relevant.
-3. Evidence-based market benchmark, personalized estimated range and negotiation target; display each separately and explain calculation or judgment.
-4. Current salary and gap, if voluntarily supplied and comparable.
-5. Short dimension evidence table (score and coverage optional), strengths/gaps, and a concise section on relevant discoveries from prior conversations or other authorized context; identify source, date when known, and evidence status. If no prior context was accessible, say so.
-6. Next 3-5 actions tied to plausible opportunities, not generic skill lists; include a sample salary-expectation response if requested.
-7. Source table with direct links, dates, compensation definitions, and scope; confidence, limitations, assumptions, and data needed to refine.
-8. State that estimates are not guaranteed offers or a measure of personal worth.
+Deliver the complete assessment by default for every salary or market-value request, including a one-line question or a request for a single figure. Lead with the answer and keep individual sections concise. Only narrow the report when the user explicitly requests a narrower scope or format.
 
-9. Include a local-vs-US comparison table with the primary residence market first, USD and local currency where conversion is supported, independently sourced ranges, pay type, confidence, assumptions, and the optional accessible remote scenario separately. Explain what the US benchmark means and does not mean.
-10. Present a career progression plan with 3-5 concrete actions tied to evidence gaps and plausible next-level roles. Where reliable benchmarks exist, provide illustrative ranges for a current and next-level role in the primary market, clearly labeled as separately researched targets, not automatic increments, salary predictions or guaranteed timelines.
+Include each of the following:
+
+1. **Profile and level.** Give the as-of date, role, supported level, employment type, location, currency and pay definition. Explain what the résumé and authorized professional context establish about the person's scope and where the evidence is uncertain. State whether prior context was accessible and identify any relevant findings and their provenance.
+2. **All seven dimensions.** Show every dimension from section 2 in a table with its weight, 0–4 rating or N/A, evidence context labels when supported, and a brief rationale. For an unknown dimension, keep the row and name the missing evidence. Report weighted evidence coverage. Include the diagnostic score only when at least 70 weighted points are assessable, and keep the score independent of the pay estimate.
+3. **Market evidence and personalized estimate.** Compare the residence market and the US reference, with the residence market first. Include an accessible remote scenario when supported. For each market, show observed benchmarks, the personalized base-pay range and central estimate when justified, and the negotiation target. State pay type, currency, assumptions, confidence and access or geographic pay limits. Explain what the evidence supports, and give direct source links with dates, compensation definitions and comparability limits.
+4. **Current compensation and gap.** If the user voluntarily supplied comparable current pay in this request or authorized prior context, identify the source, state any assumption about recency, and show the gross annual and monthly gaps and percentage differences against the central estimate and negotiation target where available. If current pay is unavailable or incomparable, say so. Keep the estimate independent of current pay.
+5. **Negotiation and career progression.** Explain how to substantiate the recommended ask or a target the user wants to defend. Tie the case to specific responsibilities, verified or clearly attributed outcomes, and the employer's pay band when available. Give three to five concrete actions for gathering evidence, negotiating or progressing toward the next level. Include a sample salary-expectation response if requested. Provide separately researched current- and next-level ranges when reliable comparisons exist.
+6. **Limitations.** State the most consequential unknowns and what would refine the assessment. Describe the estimates as guidance that neither guarantees an offer nor measures personal worth.
+
+If profile or market evidence is incomplete, deliver the complete report structure with the supported findings and mark unavailable results explicitly. Provide conditional estimates only where evidence supports them. Do not omit a required part or fabricate data to fill it. Before replying, verify that every required part is represented and all seven dimensions appear.
 
 ### Optional structured output
 
@@ -184,7 +184,7 @@ When requested for integrations, return valid JSON using the following field con
 }
 ```
 
-Populate dimension entries with dimension name, weight, rating (0-4 or null), evidence context labels, and supporting evidence summaries. Populate sources with URL, source family, data date, access date, geographic/role scope, pay definition, statistic/range and limitations. Add an accessible_remote scenario when supported. Keep the primary residence scenario even if data are insufficient. Do not treat the example's placeholder values as a computed result.
+Include all seven dimensions in structured assessments, retaining entries with unknown ratings. Populate dimension entries with dimension name, weight, rating (0-4 or null), evidence context labels, and supporting evidence summaries. Populate sources with URL, source family, data date, access date, geographic/role scope, pay definition, statistic/range and limitations. Add an accessible_remote scenario when supported. Keep the primary residence scenario even if data are insufficient. Do not treat the example's placeholder values as a computed result.
 
 ### Consistency and reproducibility
 

@@ -17,6 +17,14 @@ WageEvidence is an open-source Agent Skill for personal career planning and evid
 - Optional structured JSON output and practical career progression recommendations.
 - No dedicated backend, API key or database required by this repository.
 
+## Get your salary assessment
+
+**Attach your most up-to-date résumé or CV to the same prompt when you invoke WageEvidence.** Include your latest role, responsibilities and measurable outcomes so the assessment reflects the work you do today. You can remove personal contact details before attaching it.
+
+> Based on the résumé attached to this prompt and current labor-market data, what should my salary be today? I live in [region, country or territory].
+
+WageEvidence delivers a complete assessment by default. It includes all seven dimensions, the local and US salary benchmarks, a personalized range, a negotiation target and next steps. If you optionally share your current base salary, currency and pay period, the report can also show your compensation gap.
+
 ## Install
 
 ### Install from the GitHub marketplace (recommended)
